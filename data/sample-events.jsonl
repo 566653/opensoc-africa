@@ -1,0 +1,7 @@
+{"timestamp":"2026-01-10T08:01:00Z","event_id":4625,"source_ip":"192.0.2.44","account":"demo-user","host":"lab-windows-01"}
+{"timestamp":"2026-01-10T08:01:03Z","event_id":4625,"source_ip":"192.0.2.44","account":"demo-user","host":"lab-windows-01"}
+{"timestamp":"2026-01-10T08:01:07Z","event_id":4625,"source_ip":"192.0.2.44","account":"demo-user","host":"lab-windows-01"}
+{"timestamp":"2026-01-10T08:01:10Z","event_id":4625,"source_ip":"192.0.2.44","account":"demo-user","host":"lab-windows-01"}
+{"timestamp":"2026-01-10T08:01:15Z","event_id":4625,"source_ip":"192.0.2.44","account":"demo-user","host":"lab-windows-01"}
+{"timestamp":"2026-01-10T08:02:00Z","event_id":1102,"host":"lab-windows-01","account":"lab-admin"}
+{"timestamp":"2026-01-10T08:03:00Z","event_id":4720,"host":"lab-windows-01","account":"new-demo-account"}
