@@ -28,6 +28,21 @@ One JSON object per line. Example:
 ```
 Only use synthetic, public, or explicitly authorized and sanitized logs. Never commit personal data, credentials, production logs, or secrets.
 
+## Sample datasets
+- `data/sample-events.jsonl` — fictional Windows-style security events used by the starter detections.
+- `data/linux-ssh-auth.jsonl` — fictional Linux SSH authentication events (JSONL, one event per line) for testing/learning. It includes both successful and failed authentications and uses synthetic usernames/hostnames and documentation-only IP ranges (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`). This data is **not real**.
+
+Linux SSH auth fixture fields:
+- `timestamp`: ISO-8601 UTC time of the authentication event.
+- `event_id`: Synthetic numeric event identifier (7001=success, 7002=failure in this fixture).
+- `source`: Producing service/component (e.g., `sshd`).
+- `host`: Synthetic hostname of the system receiving the login attempt.
+- `username`: Synthetic account name used in the attempt.
+- `source_ip`: Origin IP address (documentation-only range).
+- `outcome`: Authentication result (`success` or `failure`).
+- `auth_method`: Authentication method attempted (`password`, `publickey`, etc.).
+- `message`: Human-readable summary similar to an SSH log line (fictional).
+
 ## Contribute
 Issues and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), follow the [Code of Conduct](CODE_OF_CONDUCT.md), and read [SECURITY.md](SECURITY.md). Good first contributions include parsers, tested detection rules, translations, documentation and sample datasets.
 
