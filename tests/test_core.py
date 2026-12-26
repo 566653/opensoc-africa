@@ -16,5 +16,16 @@ class CoreTests(unittest.TestCase):
             f.write(json.dumps({"event_id":4720}) + "\n"); path=f.name
         try: self.assertEqual(load_jsonl(path)[0]["event_id"], 4720)
         finally: os.unlink(path)
+    def test_linux_ssh_auth_fixture(self):
+        path = os.path.join(os.path.dirname(__file__), "..", "data", "linux-ssh-auth.jsonl")
+        events = load_jsonl(path)
+        self.assertGreaterEqual(len(events), 2)
+        outcomes = {e.get("outcome") for e in events}
+        self.assertIn("success", outcomes)
+        self.assertIn("failure", outcomes)
+        # Fixture is synthetic Linux SSH auth data; confirm expected fields are present.
+        for event in events:
+            for field in ("timestamp", "event_id", "source", "host", "username", "source_ip", "outcome", "auth_method", "message"):
+                self.assertIn(field, event)
 
 if __name__ == "__main__": unittest.main()
